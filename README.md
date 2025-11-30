@@ -32,24 +32,24 @@ The essential functionality required for an employee onboarding workflow has bee
 ### Steps
 
 1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd <project-folder>
-   ```
+   ```bash
+   git clone <repository-url>
+   cd <project-folder>
+   ```
 
 2. **Install dependencies**
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
+   ```bash
+   npm install
+   # or
+   yarn install
+   ```
 
 3. **Run the development server**
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   ```
+   ```bash
+   npm run dev
+   # or
+   yarn dev
+   ```
 
 The application will be accessible at:
 http://localhost:5173
