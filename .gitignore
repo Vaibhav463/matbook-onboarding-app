@@ -1,0 +1,15 @@
+# General Files
+.DS_Store
+.env
+.env.local
+npm-debug.log*
+yarn-debug.log*
+
+# IDE/Editor Files
+.vscode/
+.idea/
+
+# Ignore node_modules/dist/build in root, just in case
+/node_modules
+/dist
+/build

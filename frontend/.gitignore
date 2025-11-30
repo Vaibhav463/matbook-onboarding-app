@@ -1,0 +1,73 @@
+# -------------------------------------------------------------------
+# 1. DEPENDENCIES & BUILD ARTIFACTS
+# -------------------------------------------------------------------
+
+# Node.js dependencies
+/node_modules
+
+# Standard Build Output folders
+/dist
+/build
+/out
+
+# Vite-specific build and cache files
+/dist-ssr
+.vite
+.vite-cc
+
+# Compiled TypeScript/JavaScript (if compiling locally before bundling)
+*.tsbuildinfo
+*.js.map
+
+
+# -------------------------------------------------------------------
+# 2. LOGS & DEBUGGING
+# -------------------------------------------------------------------
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+
+# -------------------------------------------------------------------
+# 3. ENVIRONMENT VARIABLES (CRITICAL for security)
+# -------------------------------------------------------------------
+
+# Main environment file (contains API keys/secrets)
+.env
+
+# Local environment variables
+.env.local
+.env.*.local
+*.local
+
+
+# -------------------------------------------------------------------
+# 4. IDEs and OPERATING SYSTEM
+# -------------------------------------------------------------------
+
+# macOS
+.DS_Store
+
+# Visual Studio Code
+.vscode/*
+# Keep shared workspace settings
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# JetBrains/WebStorm/IntelliJ
+.idea
+
+# Windows/Other IDEs
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

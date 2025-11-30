@@ -1,0 +1,21 @@
+@import "tailwindcss";
+:root {
+  --tw-shadow: 0 0 #0000;
+}
+
+* {
+  color-scheme: light;
+  --tw-bg-opacity: 1;
+}
+
+ 
+.bg-gray-50 { background-color: rgb(249, 250, 251) !important; }
+.bg-gray-100 { background-color: rgb(243, 244, 246) !important; }
+.bg-white { background-color: rgb(255, 255, 255) !important; }
+
+.text-gray-900 { color: rgb(17, 24, 39) !important; }
+.text-gray-800 { color: rgb(31, 41, 55) !important; }
+.text-gray-700 { color: rgb(55, 65, 81) !important; }
+
+.border-gray-300 { border-color: rgb(209, 213, 219) !important; }
+.border-gray-200 { border-color: rgb(229, 231, 235) !important; }
