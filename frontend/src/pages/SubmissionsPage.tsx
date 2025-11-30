@@ -1,13 +1,17 @@
- 
-
 import React, { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Loader2, AlertTriangle, ArrowLeft, Eye, Search, ChevronsUpDown, ArrowUp, ArrowDown, Download, Trash2 } from 'lucide-react'; 
 import { useNavigate } from 'react-router-dom';
 import { getSubmissions, exportSubmissions, deleteSubmission } from '../utils/SubmissionModel'; 
+// NOTE: We need to import Submission and a type for the response data
 import type { Submission } from '../components/SharedTypes'; 
 
- 
+// Define the expected Paginated Response type for useQuery
+type PaginatedResponse = {
+    submissions: Submission[];
+    totalSubmissions: number;
+};
+
 const SORTABLE_FIELDS = [
     { id: 'fullName', label: 'Full Name' },
     { id: 'jobTitle', label: 'Job Title' },
@@ -43,13 +47,14 @@ export default function SubmissionsPage() {
         return () => clearTimeout(timer);
     }, [searchTerm]);
 
-    const { data: response, isLoading, error, refetch } = useQuery<{ submissions: Submission[], totalSubmissions: number }>({
+    // FIX 1: Replaced keepPreviousData with placeholderData for TanStack Query v5 compatibility
+    const { data: response, isLoading, error, refetch } = useQuery<PaginatedResponse, Error>({
         queryKey: ['submissions', page, sortBy, sortOrder, debouncedSearchTerm], 
         queryFn: async () => {
             const result = await getSubmissions(page, 10, sortBy, sortOrder, debouncedSearchTerm); 
             return result;
         },
-        keepPreviousData: true,
+        placeholderData: (previousData) => previousData, // Use placeholderData instead of keepPreviousData
     });
 
     const handleSortChange = (fieldId: string) => {
@@ -101,8 +106,10 @@ export default function SubmissionsPage() {
         return <div className="text-center p-20 text-xl text-blue-600"><Loader2 className="w-6 h-6 animate-spin inline mr-2" /> Loading submissions...</div>;
     }
 
+    // FIX: TypeScript error handling for 'error' object
     if (error) {
-        return <div className="text-center p-20 text-xl text-red-600"><AlertTriangle className="w-6 h-6 inline mr-2" /> Error fetching submissions: {error.message}</div>;
+        // Ensure error is treated as a standard Error object or check for custom properties if necessary
+        return <div className="text-center p-20 text-xl text-red-600"><AlertTriangle className="w-6 h-6 inline mr-2" /> Error fetching submissions: {(error as Error).message}</div>;
     }
 
     const submissionList = response?.submissions || [];
@@ -185,7 +192,8 @@ export default function SubmissionsPage() {
                                     </tr>
                                 </thead>
                                 <tbody className="bg-white divide-y divide-gray-200">
-                                    {submissionList.map((sub, index) => {
+                                    {/* FIX 2: Explicitly typed 'sub' and 'index' to remove TS7006 error */}
+                                    {submissionList.map((sub: Submission, index: number) => { 
                                         const displayData = extractDisplayData(sub.data);
                                         const submissionDate = new Date(sub.createdAt).toLocaleDateString('en-US', {
                                             year: 'numeric', month: 'short', day: 'numeric'
