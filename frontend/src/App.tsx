@@ -5,8 +5,8 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import FormRenderer from './components/FormRenderer';
 import SubmissionsPage from './pages/SubmissionsPage';
 import SubmissionDetailPage from './components/SubmissionDetailPage';
-import Header from './components/Header'; 
-import Footer from './components/Footer'; 
+import Header from './components/header'; 
+import Footer from './components/footer'; 
 
 const App: React.FC = () => {
     return (

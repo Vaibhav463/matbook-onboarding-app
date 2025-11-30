@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useForm } from "@tanstack/react-form";
 import { useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Send, Loader2, AlertTriangle, ArrowLeft, Image as ImageIcon } from "lucide-react"; 
+import { Send, Loader2, AlertTriangle, Image as ImageIcon } from "lucide-react"; 
 import Notification from './Notification';
 import type { Field, FormSchema, FormValues } from './SharedTypes';
 import { buildDefaultValues, buildZodSchema } from './SharedTypes'; 
